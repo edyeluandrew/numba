@@ -1,0 +1,252 @@
+.selection-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.selection-header h1 {
+  font-size: 2.5rem;
+  color: var(--dark-gray);
+  margin-bottom: 1rem;
+}
+
+.selection-header p {
+  font-size: 1.2rem;
+  color: var(--medium-gray);
+  margin-bottom: 2rem;
+}
+
+.selection-stats {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  border-radius: var(--border-radius);
+  min-width: 100px;
+}
+
+.stat-item.available {
+  background: #d4edda;
+  color: #155724;
+}
+
+.stat-item.occupied {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+.stat-item.total {
+  background: #e2e3e5;
+  color: #383d41;
+}
+
+.stat-number {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.tables-section {
+  margin-bottom: 3rem;
+}
+
+.section-title {
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+  padding-left: 1rem;
+  border-left: 4px solid;
+}
+
+.section-title.available {
+  color: #28a745;
+  border-color: #28a745;
+}
+
+.section-title.occupied {
+  color: #dc3545;
+  border-color: #dc3545;
+}
+
+.section-title.other {
+  color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.table-card {
+  position: relative;
+  cursor: pointer;
+}
+
+.table-card.disabled {
+  cursor: not-allowed;
+}
+
+.table-card.available:hover:not(.disabled) {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary-color);
+}
+
+.table-description {
+  color: var(--medium-gray);
+  font-size: 0.85rem;
+  font-style: italic;
+  margin-top: 0.5rem;
+}
+
+.current-order-info {
+  background: var(--info-color);
+  color: var(--white);
+  padding: 0.5rem;
+  border-radius: 4px;
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.selected-indicator {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  background: var(--success-color);
+  color: var(--white);
+  padding: 0.5rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.disabled-overlay {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: var(--medium-gray);
+  color: var(--white);
+  padding: 0.5rem 1rem;
+  border-radius: 15px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.no-tables {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: var(--medium-gray);
+}
+
+.no-tables svg {
+  margin-bottom: 1rem;
+  color: var(--error-color);
+}
+
+.no-tables h3 {
+  color: var(--dark-gray);
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+}
+
+.no-tables p {
+  margin-bottom: 2rem;
+  font-size: 1.1rem;
+}
+
+.refresh-btn:disabled .spinning {
+  animation: spin 1s linear infinite;
+}
+
+/* QR Scanner Modal Updates */
+.scanner-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.scanner-header h2 {
+  color: var(--dark-gray);
+  margin: 0;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  color: var(--medium-gray);
+  padding: 0.5rem;
+  line-height: 1;
+}
+
+.close-btn:hover {
+  color: var(--dark-gray);
+}
+
+.scanner-body {
+  margin-bottom: 2rem;
+}
+
+.demo-section {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid #e9ecef;
+  text-align: center;
+}
+
+.demo-section p {
+  margin-bottom: 1rem;
+  color: var(--medium-gray);
+}
+
+.demo-tables {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.demo-table-btn {
+  background: var(--primary-color);
+  color: var(--white);
+  border: none;
+  padding: 0.75rem;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: var(--transition);
+  font-weight: 500;
+}
+
+.demo-table-btn:hover {
+  background: var(--primary-dark);
+}
+
+@media (max-width: 768px) {
+  .selection-stats {
+    gap: 1rem;
+  }
+
+  .stat-item {
+    padding: 0.75rem 1rem;
+    min-width: 80px;
+  }
+
+  .stat-number {
+    font-size: 1.5rem;
+  }
+
+  .demo-tables {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

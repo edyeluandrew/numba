@@ -6,16 +6,16 @@ import { CartProvider } from './contexts/CartContext';
 
 // Customer Components
 import HomePage from './pages/customer/HomePage';
-// import TableSelection from './pages/customer/TableSelection';
+import TableSelection from './pages/customer/TableSelection';
 import MenuPage from './pages/customer/MenuPage';
 import CartPage from './pages/customer/CartPage';
 import CheckoutPage from './pages/customer/CheckoutPage';
-// import OrderStatus from './pages/customer/OrderStatus';
-// import ThankYouPage from './pages/customer/ThankYouPage';
+import OrderStatus from './pages/customer/OrderStatus';
+import ThankYouPage from './pages/customer/ThankYouPage';
 
 // Admin Components  
 import AdminLogin from './pages/admin/AdminLogin';
-// import AdminDashboard from './pages/admin/AdminDashboard';
+import AdminDashboard from './pages/admin/AdminDashboard';
 import AdminOrders from './pages/admin/AdminOrders';
 import AdminMenu from './pages/admin/AdminMenu';
 import AdminTables from './pages/admin/AdminTables';
@@ -39,12 +39,12 @@ function App() {
             <Route path="/" element={<CustomerLayout />}>
               <Route index element={<HomePage />} />
               <Route path="table/:tableNumber" element={<MenuPage />} />
-              {/* <Route path="table-select" element={<TableSelection />} /> */}
+              {<Route path="table-select" element={<TableSelection />} /> }
               <Route path="menu" element={<MenuPage />} />
               <Route path="cart" element={<CartPage />} />
               <Route path="checkout" element={<CheckoutPage />} />
-              {/* <Route path="order-status/:orderId" element={<OrderStatus />} /> */}
-              {/* <Route path="thank-you/:orderId" element={<ThankYouPage />} /> */}
+              {<Route path="order-status/:orderId" element={<OrderStatus />} /> }
+              {<Route path="thank-you/:orderId" element={<ThankYouPage />} /> }
             </Route>
 
             {/* Admin Routes */}
@@ -54,7 +54,7 @@ function App() {
                 <AdminLayout />
               </ProtectedRoute>
             }>
-              {/* <Route index element={<AdminDashboard />} /> */}
+              { <Route index element={<AdminDashboard />} /> }
               <Route path="orders" element={<AdminOrders />} />
               <Route path="menu" element={<AdminMenu />} />
               <Route path="tables" element={<AdminTables />} />

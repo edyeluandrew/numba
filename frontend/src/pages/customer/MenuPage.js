@@ -77,14 +77,12 @@ const MenuPage = () => {
   return (
     <div className="menu-page">
       <div className="container">
-        {/* Page Header */}
         <div className="menu-header">
           <div className="menu-title-section">
             <h1>Our Menu</h1>
             <p>Discover our carefully crafted dishes made with the finest ingredients</p>
           </div>
           
-          {/* Search and Filters */}
           <div className="menu-controls">
             <div className="search-container">
               <Search className="search-icon" size={20} />
@@ -121,7 +119,6 @@ const MenuPage = () => {
           </div>
         </div>
 
-        {/* Category Filters */}
         {showFilters && (
           <div className="category-filters">
             <div className="filter-chips">
@@ -144,7 +141,6 @@ const MenuPage = () => {
           </div>
         )}
 
-        {/* Results Info */}
         <div className="results-info">
           <p>
             Showing {filteredItems.length} of {menuItems.length} items
@@ -153,7 +149,6 @@ const MenuPage = () => {
           </p>
         </div>
 
-        {/* Menu Items */}
         <div className={`menu-grid ${viewMode === 'list' ? 'menu-list' : ''}`}>
           {filteredItems.length > 0 ? (
             filteredItems.map(item => (

@@ -1,4 +1,4 @@
-// NUMBA/frontend/src/pages/customer/HomePage.js
+// NUMBA/frontend/src/pages/customer/HomePage.js (FIXED VERSION)
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { QrCode, UtensilsCrossed, Smartphone, CreditCard } from 'lucide-react';
@@ -14,10 +14,40 @@ const HomePage = () => {
   useEffect(() => {
     const fetchFeaturedItems = async () => {
       try {
-        const response = await menuAPI.getFeatured();
-        setFeaturedItems(response.data);
+        // Instead of getFeatured (which doesn't exist), get regular menu items
+        const response = await menuAPI.getAll();
+        const allItems = response.data;
+        
+        // Get some featured items from different categories
+        const featuredCategories = ['Mains', 'Breakfast', 'Desserts', 'Pizza', 'Bar'];
+        const featured = [];
+        
+        featuredCategories.forEach(category => {
+          const categoryItems = allItems.filter(item => 
+            item.category === category && item.available
+          );
+          if (categoryItems.length > 0) {
+            // Add the first 2 items from each category
+            featured.push(...categoryItems.slice(0, 2));
+          }
+        });
+        
+        // If we don't have enough, just take the first 8 available items
+        if (featured.length < 8) {
+          const additionalItems = allItems
+            .filter(item => item.available && !featured.find(f => f._id === item._id))
+            .slice(0, 8 - featured.length);
+          featured.push(...additionalItems);
+        }
+        
+        setFeaturedItems(featured.slice(0, 8));
+        
       } catch (error) {
-        console.error('Error fetching featured items:', error);
+        console.error('Error fetching menu items:', error);
+        
+        // Show a user-friendly message but don't block the page
+        console.log('Using fallback: No featured items will be shown');
+        setFeaturedItems([]);
       } finally {
         setLoading(false);
       }
@@ -47,10 +77,10 @@ const HomePage = () => {
         </div>
         <div className="hero-image">
           <img 
-            src="/images/restaurant-interior.jpg" 
+            src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&h=600&fit=crop"
             alt="Numba Hotel Restaurant Interior"
             onError={(e) => {
-              e.target.src = 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=800&h=600&fit=crop';
+              e.target.src = 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&h=600&fit=crop';
             }}
           />
         </div>
@@ -98,19 +128,30 @@ const HomePage = () => {
         <div className="container">
           <h2 className="section-title">Featured Items</h2>
           {loading ? (
-            <LoadingSpinner />
+            <LoadingSpinner text="Loading featured items..." />
+          ) : featuredItems.length > 0 ? (
+            <>
+              <div className="featured-grid">
+                {featuredItems.map(item => (
+                  <MenuItemCard key={item._id} item={item} />
+                ))}
+              </div>
+              <div className="text-center mt-4">
+                <Link to="/menu" className="btn btn-primary">
+                  View Full Menu ({featuredItems.length > 0 ? '162' : '0'} items)
+                </Link>
+              </div>
+            </>
           ) : (
-            <div className="featured-grid">
-              {featuredItems.slice(0, 8).map(item => (
-                <MenuItemCard key={item._id} item={item} />
-              ))}
+            <div className="no-featured-items">
+              <UtensilsCrossed size={48} className="no-items-icon" />
+              <h3>Menu Loading...</h3>
+              <p>Our delicious menu items are being prepared for you!</p>
+              <Link to="/menu" className="btn btn-primary">
+                View Full Menu
+              </Link>
             </div>
           )}
-          <div className="text-center mt-4">
-            <Link to="/menu" className="btn btn-primary">
-              View Full Menu
-            </Link>
-          </div>
         </div>
       </section>
 
@@ -139,6 +180,30 @@ const HomePage = () => {
                 Whether you're here for gorilla trekking, a romantic getaway, or simply to recharge, 
                 Numba Hotel Kabale promises an unforgettable experience in beautiful Kabale.
               </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Quick Stats */}
+      <section className="quick-stats">
+        <div className="container">
+          <div className="stats-grid">
+            <div className="stat-item">
+              <div className="stat-number">162+</div>
+              <div className="stat-label">Menu Items</div>
+            </div>
+            <div className="stat-item">
+              <div className="stat-number">18</div>
+              <div className="stat-label">Categories</div>
+            </div>
+            <div className="stat-item">
+              <div className="stat-number">25</div>
+              <div className="stat-label">Tables</div>
+            </div>
+            <div className="stat-item">
+              <div className="stat-number">7</div>
+              <div className="stat-label">Payment Methods</div>
             </div>
           </div>
         </div>

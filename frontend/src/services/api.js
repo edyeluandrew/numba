@@ -1,15 +1,14 @@
-// NUMBA/frontend/src/services/api.js
 import axios from 'axios';
 
 const API_BASE_URL = process.env.REACT_APP_API_BASE_URL || 'http://localhost:5000/api';
-const ADMIN_API_BASE_URL = process.env.REACT_APP_API_BASE_URL || 'http://localhost:5000/numba/qr/admin/api';
+const ADMIN_API_BASE_URL = process.env.REACT_APP_ADMIN_API_BASE_URL || 'http://localhost:5000/numba/qr/admin/api';
 
-// Create axios instances
 const api = axios.create({
   baseURL: API_BASE_URL,
   headers: {
     'Content-Type': 'application/json',
   },
+  timeout: 10000, // Add timeout
 });
 
 const adminApi = axios.create({
@@ -17,21 +16,37 @@ const adminApi = axios.create({
   headers: {
     'Content-Type': 'application/json',
   },
+  timeout: 10000,
 });
 
-// Add auth token to admin requests
+// request interceptor to allow me debug easily
+api.interceptors.request.use((config) => {
+  console.log('Making API request to:', config.baseURL + config.url);
+  return config;
+});
+
+// this is the response interceptor that will help me with error handling error handling
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    console.error('API Error:', error.response?.data || error.message);
+    return Promise.reject(error);
+  }
+);
+
 adminApi.interceptors.request.use((config) => {
   const token = localStorage.getItem('adminToken');
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
   }
+  console.log('Making Admin API request to:', config.baseURL + config.url);
   return config;
 });
 
-// Handle admin auth errors
 adminApi.interceptors.response.use(
   (response) => response,
   (error) => {
+    console.error('Admin API Error:', error.response?.data || error.message);
     if (error.response?.status === 401) {
       localStorage.removeItem('adminToken');
       localStorage.removeItem('adminData');
@@ -41,12 +56,11 @@ adminApi.interceptors.response.use(
   }
 );
 
-// Customer APIs
+// Customer API endpoints
 export const menuAPI = {
   getAll: (params = {}) => api.get('/menu', { params }),
   getById: (id) => api.get(`/menu/${id}`),
   getCategories: () => api.get('/menu/categories'),
-  getFeatured: () => api.get('/menu/featured'),
   search: (query) => api.get(`/menu?search=${encodeURIComponent(query)}`)
 };
 
@@ -66,9 +80,9 @@ export const paymentAPI = {
   webhook: (provider, data) => api.post(`/payment/webhook/${provider}`, data)
 };
 
-// Admin APIs
+// Admin API endpoints
 export const authAPI = {
-  login: (credentials) => api.post('/numba/qr/admin/auth/login', credentials)
+  login: (credentials) => adminApi.post('/auth/login', credentials) // Fixed path
 };
 
 export const adminMenuAPI = {
